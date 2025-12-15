@@ -1,0 +1,511 @@
+.workspace {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+.main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Explorer Panel */
+.explorerPanel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.panelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    color: var(--text-tertiary);
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.panelActions {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.panelBtn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.panelBtn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.fileTree {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-2) 0;
+}
+
+.fileItem {
+    font-size: var(--text-sm);
+}
+
+.fileName {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.fileName:hover {
+    background: var(--bg-hover);
+}
+
+.fileIcon {
+    font-size: var(--text-base);
+}
+
+/* Editor Area */
+.editorArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg-primary);
+}
+
+.editorTabs {
+    display: flex;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.editorTab {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+    border-right: 1px solid var(--border-primary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.editorTab:hover {
+    background: var(--bg-hover);
+}
+
+.editorTab.activeTab {
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border-bottom: 2px solid var(--color-primary-500);
+}
+
+.closeTab {
+    padding: 2px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.editorTab:hover .closeTab {
+    opacity: 1;
+}
+
+.closeTab:hover {
+    color: var(--text-primary);
+}
+
+.editorContent {
+    position: relative;
+    flex: 1;
+    display: flex;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    padding: var(--space-4);
+    overflow: auto;
+}
+
+.lineNumbers {
+    display: flex;
+    flex-direction: column;
+    padding-right: var(--space-4);
+    color: var(--text-muted);
+    user-select: none;
+    text-align: right;
+}
+
+.codeContent {
+    flex: 1;
+    color: var(--text-secondary);
+}
+
+.keyword {
+    color: var(--color-primary-400);
+}
+
+.string {
+    color: var(--color-success-400);
+}
+
+.function {
+    color: var(--color-accent-400);
+}
+
+.tag {
+    color: var(--color-error-400);
+}
+
+.comment {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Cursor indicators */
+.cursor {
+    position: absolute;
+    pointer-events: none;
+}
+
+.cursorLine {
+    display: block;
+    width: 2px;
+    height: 20px;
+    border-left: 2px solid;
+    animation: blink 1s infinite;
+}
+
+.cursorLabel {
+    position: absolute;
+    top: -18px;
+    left: 0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: var(--font-sans);
+    color: white;
+    white-space: nowrap;
+}
+
+/* Right Panel */
+.rightPanel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.panelTabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.panelTab {
+    flex: 1;
+    padding: var(--space-3);
+    background: transparent;
+    border: none;
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.panelTab:hover {
+    background: var(--bg-hover);
+}
+
+.panelTab.activeTab {
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--color-primary-500);
+}
+
+/* Chat Panel */
+.chatPanel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.chatMessages {
+    flex: 1;
+    padding: var(--space-4);
+    overflow-y: auto;
+}
+
+.message {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.msgAvatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-semibold);
+    font-size: var(--text-xs);
+    color: white;
+    flex-shrink: 0;
+}
+
+.msgContent {
+    flex: 1;
+}
+
+.msgName {
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+    display: block;
+}
+
+.msgContent p {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+.chatInput {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-top: 1px solid var(--border-primary);
+}
+
+.chatInput input {
+    flex: 1;
+    padding: var(--space-3);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+}
+
+.sendBtn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-lg);
+    color: white;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.sendBtn:hover {
+    transform: scale(1.05);
+}
+
+/* Bottom Panel - Terminal */
+.bottomPanel {
+    height: 200px;
+    border-top: 1px solid var(--border-primary);
+    background: var(--bg-secondary);
+    display: flex;
+    flex-direction: column;
+}
+
+.terminalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-4);
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.terminalTabs {
+    display: flex;
+}
+
+.terminalTab {
+    padding: var(--space-2) var(--space-4);
+    background: transparent;
+    border: none;
+    font-size: var(--text-sm);
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.terminalTab:hover {
+    color: var(--text-secondary);
+}
+
+.terminalTab.activeTab {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+}
+
+.terminalActions {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.terminalBtn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-tertiary);
+    cursor: pointer;
+}
+
+.terminalBtn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.terminalContent {
+    flex: 1;
+    padding: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    overflow-y: auto;
+    background: #0d0d0d;
+}
+
+.terminalLine {
+    line-height: 1.5;
+}
+
+.prompt {
+    color: var(--color-primary-400);
+    margin-right: var(--space-2);
+}
+
+.success {
+    color: var(--color-success-400);
+}
+
+.info {
+    color: var(--color-accent-400);
+}
+
+.terminalCursor {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Active file in explorer */
+.activeFile {
+    background: var(--bg-active);
+    color: var(--text-primary);
+}
+
+/* No tabs indicator */
+.noTabs {
+    padding: var(--space-3) var(--space-4);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-style: italic;
+}
+
+/* Language select in editor tabs */
+.langSelect {
+    margin-left: auto;
+    margin-right: var(--space-4);
+    padding: var(--space-1) var(--space-2);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    cursor: pointer;
+}
+
+/* Empty editor state */
+.emptyEditor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-tertiary);
+    text-align: center;
+}
+
+.emptyIcon {
+    font-size: 4rem;
+    margin-bottom: var(--space-4);
+    opacity: 0.5;
+}
+
+.emptyEditor h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+    color: var(--text-secondary);
+}
+
+.emptyEditor p {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-2);
+}
+
+.hint {
+    color: var(--text-muted);
+}
+
+.hint strong {
+    color: var(--color-primary-400);
+}
+
+/* Error styling for terminal */
+.error {
+    color: var(--color-error-400);
+}
+
+/* Message timestamp */
+.msgTime {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: var(--space-1);
+    display: block;
+}

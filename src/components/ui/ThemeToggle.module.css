@@ -1,0 +1,44 @@
+.toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 56px;
+    height: 28px;
+    padding: 2px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all var(--transition-base);
+}
+
+.toggle:hover {
+    border-color: var(--color-primary-500);
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+    opacity: 0.4;
+    transition: opacity var(--transition-base);
+    z-index: 1;
+}
+
+.icon.active {
+    opacity: 1;
+}
+
+.slider {
+    position: absolute;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    transition: transform var(--transition-base);
+}

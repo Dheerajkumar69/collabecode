@@ -1,0 +1,31 @@
+.panel {
+    position: relative;
+    height: 100%;
+    background: var(--bg-secondary);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.resizer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: transparent;
+    cursor: col-resize;
+    z-index: 10;
+    transition: background var(--transition-fast);
+}
+
+.resizerRight {
+    right: 0;
+}
+
+.resizerLeft {
+    left: 0;
+}
+
+.resizer:hover,
+.resizer.resizing {
+    background: var(--color-primary-500);
+}
